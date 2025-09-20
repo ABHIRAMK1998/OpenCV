@@ -1,0 +1,13 @@
+import cv2
+img1=cv2.imread(r"D:\python\mini city.png",0)
+img2=cv2.imread(r"D:\python\mini city.png",0)
+orb=cv2.ORB_create()
+keypoints1,descriptors1=orb.detectAndCompute(img1,None)
+keypoints2,descriptors2=orb.detectAndCompute(img2,None)
+bf=cv2.BFMatcher(cv2.NORM_HAMMING,crossCheck=True)
+matches=bf.match(descriptors1,descriptors2)
+matches=sorted(matches,key=lambda x:x.distance)
+img3=cv2.drawMatches(img1,keypoints1,img2,keypoints2,matches[:10],None,flags=cv2.DrawMatchesFlags_NOT_DRAW_SINGLE_POINTS)
+cv2.imshow("ORB Matches",img3)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
